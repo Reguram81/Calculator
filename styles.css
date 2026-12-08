@@ -1,0 +1,156 @@
+:root {
+  --bg-top: #0f172a;
+  --bg-bottom: #1e293b;
+  --calc-bg: #111827;
+  --calc-border: rgba(255, 255, 255, 0.08);
+  --display-bg: #0b1220;
+  --text-primary: #f8fafc;
+  --text-muted: #94a3b8;
+  --btn-bg: #1f2937;
+  --btn-hover: #2d3748;
+  --btn-utility: #334155;
+  --btn-utility-hover: #475569;
+  --accent: #f59e0b;
+  --accent-hover: #fbbf24;
+  --equals-bg: #10b981;
+  --equals-hover: #34d399;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--text-primary);
+  background: radial-gradient(circle at top, var(--bg-bottom), var(--bg-top));
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+
+.page {
+  width: 100%;
+  max-width: 360px;
+}
+
+.calculator {
+  background: var(--calc-bg);
+  border: 1px solid var(--calc-border);
+  border-radius: 24px;
+  padding: 1.25rem;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+}
+
+.display {
+  background: var(--display-bg);
+  border: 1px solid var(--calc-border);
+  border-radius: 16px;
+  padding: 1rem 1.125rem;
+  margin-bottom: 1rem;
+  text-align: right;
+  min-height: 92px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.35rem;
+  overflow: hidden;
+}
+
+.expression {
+  min-height: 1.25rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.output {
+  font-size: 2.25rem;
+  font-weight: 600;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.output::-webkit-scrollbar {
+  display: none;
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.7rem;
+}
+
+.btn {
+  appearance: none;
+  border: none;
+  border-radius: 14px;
+  height: 60px;
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  background: var(--btn-bg);
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.08s ease;
+}
+
+.btn:hover {
+  background: var(--btn-hover);
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.btn-utility {
+  background: var(--btn-utility);
+  color: #e2e8f0;
+}
+
+.btn-utility:hover {
+  background: var(--btn-utility-hover);
+}
+
+.btn-operator {
+  background: var(--accent);
+  color: #0f172a;
+  font-weight: 600;
+}
+
+.btn-operator:hover {
+  background: var(--accent-hover);
+}
+
+.btn-equals {
+  background: var(--equals-bg);
+  color: #052e16;
+  font-weight: 700;
+}
+
+.btn-equals:hover {
+  background: var(--equals-hover);
+}
+
+@media (max-width: 360px) {
+  .btn {
+    height: 54px;
+    font-size: 1.15rem;
+  }
+
+  .output {
+    font-size: 1.9rem;
+  }
+}
